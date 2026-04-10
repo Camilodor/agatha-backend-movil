@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F0F4F8">
+
+    <!-- Header -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:elevation="0dp"
+            app:elevation="0dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:background="@color/navy_primary"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp">
+
+            <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Detalle Despacho"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"/>
+
+                <TextView
+                        android:id="@+id/tvModoDetalle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Modo consulta"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="12sp"/>
+
+            </LinearLayout>
+
+            <!-- Badge ID -->
+            <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:background="#33FFFFFF"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ID"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"/>
+
+                <TextView
+                        android:id="@+id/etIdDespacho"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:enabled="false"
+                        android:background="@null"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Contenido -->
+    <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:padding="16dp"
+            android:clipToPadding="false">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <!-- ── Sección: Vínculos ── -->
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VÍNCULOS"
+                    android:textColor="#7A9E9B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="4dp"/>
+
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="ID Mercancía" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold"/>
+                    <EditText android:id="@+id/etMercanciaH" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="1" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="number" android:paddingTop="4dp"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F4F8"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="ID Vehículo" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/etVehiculos" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="1" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="number" android:paddingTop="4dp"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F4F8"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="ID Usuario" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/etUsuariosH" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="1" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="number" android:paddingTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Sección: Despacho ── -->
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DESPACHO"
+                    android:textColor="#7A9E9B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Tipo de pago" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold"/>
+                    <EditText android:id="@+id/etTipopagoH" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="1" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="number" android:paddingTop="4dp"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F4F8"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Fecha de despacho" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/etFechaH" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="2024-01-15" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="text" android:paddingTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Sección: Valores ── -->
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VALORES"
+                    android:textColor="#7A9E9B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Negociación ($)" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold"/>
+                    <EditText android:id="@+id/etNegociacion" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="0.00" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="numberDecimal" android:paddingTop="4dp"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F4F8"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Anticipo ($)" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/etAnticipo" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="0.00" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="numberDecimal" android:paddingTop="4dp"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F4F8"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Saldo ($)" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+                    <EditText android:id="@+id/etSaldo" android:layout_width="match_parent"
+                              android:layout_height="48dp" android:background="@null"
+                              android:hint="0.00" android:textSize="14sp"
+                              android:textColor="#003D3B" android:textColorHint="#BBBBBB"
+                              android:inputType="numberDecimal" android:paddingTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Sección: Observaciones ── -->
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OBSERVACIONES"
+                    android:textColor="#7A9E9B"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                              android:text="Observaciones" android:textColor="#7A9E9B"
+                              android:textSize="11sp" android:textStyle="bold"/>
+                    <EditText android:id="@+id/etObservacionesH" android:layout_width="match_parent"
+                              android:layout_height="wrap_content" android:minHeight="80dp"
+                              android:background="@null" android:hint="Observaciones adicionales..."
+                              android:textSize="14sp" android:textColor="#003D3B"
+                              android:textColorHint="#BBBBBB" android:inputType="textMultiLine"
+                              android:gravity="top" android:paddingTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Botón Guardar -->
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/navy_primary">
+
+                <LinearLayout
+                        android:id="@+id/btnGuardar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Guardar cambios"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Botón Cancelar -->
+            <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="#FFF0F0">
+
+                <LinearLayout
+                        android:id="@+id/btnCancelar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cancelar"
+                            android:textColor="#C62828"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
